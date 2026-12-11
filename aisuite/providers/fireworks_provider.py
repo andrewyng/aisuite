@@ -122,9 +122,9 @@ class FireworksProvider(Provider):
             return self.transformer.convert_response(response.json())
         except httpx.HTTPStatusError as error:
             error_message = (
-                f"The request failed with status code: {error.status_code}\n"
+                f"The request failed with status code: {error.response.status_code}\n"
             )
-            error_message += f"Headers: {error.headers}\n"
+            error_message += f"Headers: {error.response.headers}\n"
             error_message += error.response.text
             raise LLMError(error_message)
         except Exception as e:
