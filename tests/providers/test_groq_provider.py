@@ -4,7 +4,8 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from aisuite.providers.groq_provider import GroqProvider
+from aisuite.framework.message import Message
+from aisuite.providers.groq_provider import GroqMessageConverter, GroqProvider
 
 
 @pytest.fixture(autouse=True)
@@ -85,3 +86,34 @@ def test_groq_provider_with_usage():
         assert response.usage.prompt_tokens == 10
         assert response.usage.completion_tokens == 20
         assert response.usage.total_tokens == 30
+
+
+def test_groq_replays_assistant_tool_call_without_reasoning_content():
+    tool_call = {
+        "id": "call_1",
+        "type": "function",
+        "function": {"name": "get_weather", "arguments": "{}"},
+    }
+    assistant = Message(role="assistant", tool_calls=[tool_call])
+    result = {"role": "tool", "tool_call_id": "call_1", "content": "Sunny"}
+
+    messages = GroqMessageConverter.convert_request([assistant, result])
+
+    assert "reasoning_content" not in messages[0]
+    assert messages[0]["tool_calls"] == [tool_call]
+    assert messages[1] == result
+
+
+def test_groq_preserves_native_reasoning_and_original_history():
+    history = {
+        "role": "assistant",
+        "content": "Sunny",
+        "reasoning": "Groq reasoning",
+        "reasoning_content": "Other provider reasoning",
+    }
+
+    (message,) = GroqMessageConverter.convert_request([history])
+
+    assert "reasoning_content" not in message
+    assert message["reasoning"] == "Groq reasoning"
+    assert history["reasoning_content"] == "Other provider reasoning"
