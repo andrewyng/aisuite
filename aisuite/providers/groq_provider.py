@@ -21,11 +21,20 @@ from aisuite.providers.message_converter import OpenAICompliantMessageConverter
 
 
 class GroqMessageConverter(OpenAICompliantMessageConverter):
-    """
-    Groq-specific message converter if needed
-    """
-
-    pass
+    @classmethod
+    def convert_request(cls, messages):
+        """Omit reasoning_content on assistant turns, even when its value is None."""
+        converted = super().convert_request(messages)
+        for index, message in enumerate(converted):
+            if (
+                isinstance(message, dict)
+                and message.get("role") == "assistant"
+                and "reasoning_content" in message
+            ):
+                # The base converter can return caller-owned dictionaries.
+                converted[index] = message.copy()
+                del converted[index]["reasoning_content"]
+        return converted
 
 
 class GroqProvider(Provider):
