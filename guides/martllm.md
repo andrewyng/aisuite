@@ -1,6 +1,6 @@
 # MartLLM
 
-[MartLLM](https://martllm.com) is one OpenAI-compatible API key for GPT, Claude, Gemini, DeepSeek, GLM, Qwen, Kimi and other models. To use it with `aisuite`, [sign up](https://martllm.com/signup), add prepaid credit, and create an API key in the dashboard. Then add it to your environment:
+[MartLLM](https://martllm.com) is one OpenAI-compatible API key for GPT, Gemini, DeepSeek, GLM, Qwen, Kimi and other models. To use it with `aisuite`, [sign up](https://martllm.com/signup), add prepaid credit, and create an API key in the dashboard. Then add it to your environment:
 
 ```shell
 export MARTLLM_API_KEY="your-martllm-api-key"
