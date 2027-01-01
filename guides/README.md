@@ -11,6 +11,7 @@ Here are the instructions for:
 - [Google](google.md)
 - [Groq](groq.md)
 - [Hugging Face](huggingface.md)
+- [Infron](infron.md)
 - [Mistral](mistral.md)
 - [OpenAI](openai.md)
 - [Featherless](featherless.md)
